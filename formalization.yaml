@@ -1,0 +1,828 @@
+version: "v0.4"
+project:
+  name: Exact Maximum Determinants of Sparse Zero-One Matrices
+  description: >-
+    An integer upper bound for binary determinants with a given total
+    number of ones, sharp in the sparse range. The proofs give a complete
+    characterization of attainment, two first-order formulas and a uniform
+    relative gap.
+  authors: [Jin Xu]
+  responsible_maintainers: [Jin Xu]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO]
+  msc2020: [15A15, 05B20, 05C50]
+sources:
+  - title: Exact Maximum Determinants of Sparse Zero-One Matrices
+    type: article
+    id: 10.5281/zenodo.25629519
+    location: https://doi.org/10.5281/zenodo.25629519
+    relationship: formalizes
+    authors: [Jin Xu]
+    note: The preprint and reproducibility archive, version 1.
+status:
+  scope: >-
+    All 29 mathematical claim groups of the preprint, including 189 local
+    declarations and three supporting results from John Tripodo's density
+    theorem. The 37 SparseComponent modules are unmodified MIT sources
+    from revision 08a617e59bf0759ac97d20a3e35b14be9715e522 of
+    https://github.com/jjtripodo-lgtm/sparse-binary-determinant-bounds-lean.
+    Proof placeholders occur only in the independent statement file.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: >-
+        OpenAI Codex assisted the literature review, statement development,
+        proofs, Lean and Python programs, computations, writing and editing,
+        statement extraction and preflight setup with Lean 4.37.1 and Mathlib.
+  notes: Jin Xu is the responsible maintainer. Third-party contributions are identified in README.md.
+fidelity:
+  divergences: >-
+    The paper's results are split into individual statements. Entries are
+    integers restricted to zero and one, and the empty determinant is one.
+    The prescribed-count threshold concerns existence even for infeasible
+    counts. The relative gap is expressed with an integer multiplier.
+    Formal statements use an equivalent integral certificate for inverse
+    denominators. Numerical experiments outside the proofs, historical
+    claims and open questions are excluded.
+review:
+  status: agent-reviewed
+  notes: Local audits and statement review. No claim of external peer review.
+alignment:
+  namespace: SparseDet
+  statements:
+    - source: "Abstract, Thm 1, §1.1, §3.3"
+      lean: SparseDet.pad
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 1, §1.1, §3.3"
+      lean: SparseDet.Realizes.add
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 1, §1.1, §3.3"
+      lean: SparseDet.Realizes.repeat
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 1, §1.1, §3.3"
+      lean: SparseDet.triangle_data
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 1, §1.1, §3.3"
+      lean: SparseDet.triangle_realizes
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 1, §1.1, §3.3"
+      lean: SparseDet.theta_data
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 1, §1.1, §3.3"
+      lean: SparseDet.theta_realizes
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 1, §1.1, §3.3"
+      lean: SparseDet.construct
+      module: Solution
+      status: proved
+    - source: "§2, (4), Lemma 7"
+      lean: SparseDet.edge_ge_of_det
+      module: Solution
+      status: proved
+    - source: "§1.1, §2, Lemma 6"
+      lean: SparseDet.best_pos
+      module: Solution
+      status: proved
+    - source: "§1.1, §2, Lemma 6"
+      lean: SparseDet.best_period
+      module: Solution
+      status: proved
+    - source: "§1.1, §2, Lemma 6"
+      lean: SparseDet.best_mono
+      module: Solution
+      status: proved
+    - source: "§1.1, §2, Lemma 6"
+      lean: SparseDet.best_three
+      module: Solution
+      status: proved
+    - source: "§1.1, §2, Lemma 6"
+      lean: SparseDet.best_pair
+      module: Solution
+      status: proved
+    - source: "§2, (4), Lemma 7"
+      lean: SparseDet.general_edgeCount_minor
+      module: Solution
+      status: proved
+    - source: "§3.2"
+      lean: SparseDet.det_row_difference_le
+      module: Solution
+      status: proved
+    - source: "§1.1, §2, Lemma 6"
+      lean: SparseDet.remainder_three
+      module: Solution
+      status: proved
+    - source: "§1.1, §2, Lemma 6"
+      lean: SparseDet.remainder_pair
+      module: Solution
+      status: proved
+    - source: "§2, (4), Lemma 7"
+      lean: SparseDet.remaining_budget
+      module: Solution
+      status: proved
+    - source: "§2, (4), Lemma 7"
+      lean: SparseDet.second_neighbor
+      module: Solution
+      status: proved
+    - source: "§2, (4), Lemma 7"
+      lean: SparseDet.two_neighbors_only
+      module: Solution
+      status: proved
+    - source: "§2, (4), Lemma 7"
+      lean: SparseDet.pair_expansion
+      module: Solution
+      status: proved
+    - source: "§2, (4), Lemma 7"
+      lean: SparseDet.unit_step
+      module: Solution
+      status: proved
+    - source: "§2, (4), Lemma 7"
+      lean: SparseDet.forced_branch
+      module: Solution
+      status: proved
+    - source: "§2, (4), Lemma 7"
+      lean: SparseDet.square_branch
+      module: Solution
+      status: proved
+    - source: "§2, (4), Lemma 7"
+      lean: SparseDet.middle_line
+      module: Solution
+      status: proved
+    - source: "§2, (4), Lemma 7"
+      lean: SparseDet.adjacent_lines
+      module: Solution
+      status: proved
+    - source: "§2, (4), Lemma 7"
+      lean: SparseDet.low_bound
+      module: Solution
+      status: proved
+    - source: "§3.1, (5)–(6), §4"
+      lean: SparseComponent.TotalOnes.minimum_degree_log_bound
+      module: Solution
+      status: proved
+    - source: "§3.1, (5)–(6), §4"
+      lean: SparseDet.deficit_pos
+      module: Solution
+      status: proved
+    - source: "§3.1, (5)–(6), §4"
+      lean: SparseDet.dense_slope
+      module: Solution
+      status: proved
+    - source: "§3.1, (5)–(6), §4"
+      lean: SparseDet.dense_log
+      module: Solution
+      status: proved
+    - source: "§3.1, (5)–(6), §4"
+      lean: SparseDet.dense_regular_round
+      module: Solution
+      status: proved
+    - source: "§3.1, (5)–(6), §4"
+      lean: SparseDet.log_successor_gap
+      module: Solution
+      status: proved
+    - source: "§3.1, (5)–(6), §4"
+      lean: SparseDet.dense_exception_round
+      module: Solution
+      status: proved
+    - source: "§3.1, (5)–(6), §4"
+      lean: SparseDet.dense_log_round
+      module: Solution
+      status: proved
+    - source: "§3.1, (5)–(6), §4"
+      lean: SparseDet.dense_bound
+      module: Solution
+      status: proved
+    - source: "§3.3, (7)–(8)"
+      lean: SparseDet.cubic_cap
+      module: Solution
+      status: proved
+    - source: "§3.3, (7)–(8)"
+      lean: SparseDet.small_log
+      module: Solution
+      status: proved
+    - source: "§3.3, (7)–(8)"
+      lean: SparseDet.cubic_moments
+      module: Solution
+      status: proved
+    - source: "§3.3, (7)–(8)"
+      lean: SparseDet.cubic_logs
+      module: Solution
+      status: proved
+    - source: "§3.3, (7)–(8)"
+      lean: SparseDet.small_log_sum
+      module: Solution
+      status: proved
+    - source: "§3.3, (7)–(8)"
+      lean: SparseDet.cubic_small_strict
+      module: Solution
+      status: proved
+    - source: "§3.3, (7)–(8)"
+      lean: SparseDet.cubic_small
+      module: Solution
+      status: proved
+    - source: "§2, (4), Lemma 7"
+      lean: SparseDet.peel_one
+      module: Solution
+      status: proved
+    - source: "§3.2"
+      lean: SparseDet.cubic_overlap
+      module: Solution
+      status: proved
+    - source: "§3.3, (7)–(8)"
+      lean: SparseDet.all_three
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 1, (1)–(2)"
+      lean: SparseDet.high_bound
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 1, (1)–(2)"
+      lean: SparseDet.upper
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 1, §3.3"
+      lean: SparseDet.Realizes.padTo
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 1, §3.3"
+      lean: SparseDet.one_extra
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 1, §3.3"
+      lean: SparseDet.two_extra
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 1, §3.3"
+      lean: SparseDet.four_extra
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 1, §3.3"
+      lean: SparseDet.attain_exact
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 1, §1.1, §3.3"
+      lean: SparseDet.attain
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 1, §1.1, §3.3"
+      lean: SparseDet.exact_maximum
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 1, §3.3"
+      lean: SparseDet.prescribed_maximum
+      module: Solution
+      status: proved
+    - source: "§1.1, §2, Lemma 6"
+      lean: SparseDet.best_mul
+      module: Solution
+      status: proved
+    - source: "§4 opening"
+      lean: SparseDet.Tight.ne
+      module: Solution
+      status: proved
+    - source: "§4 opening"
+      lean: SparseDet.Tight.tr
+      module: Solution
+      status: proved
+    - source: "§4 opening"
+      lean: SparseDet.Joined.tr
+      module: Solution
+      status: proved
+    - source: "§1.1, §2, Lemma 6"
+      lean: SparseDet.best_strict
+      module: Solution
+      status: proved
+    - source: "§1.1, §2, Lemma 6"
+      lean: SparseDet.best_strict_four
+      module: Solution
+      status: proved
+    - source: "§1.1, §2, Lemma 6"
+      lean: SparseDet.best_strict_six
+      module: Solution
+      status: proved
+    - source: "§4 opening"
+      lean: SparseDet.Tight.unit
+      module: Solution
+      status: proved
+    - source: "§4 Lemma 10"
+      lean: SparseDet.support_balance
+      module: Solution
+      status: proved
+    - source: "§4 Lemma 10"
+      lean: SparseDet.joined_minor
+      module: Solution
+      status: proved
+    - source: "§4 Lemma 10"
+      lean: SparseDet.joined_min
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 2, §4"
+      lean: SparseDet.colour_card
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 2, §4"
+      lean: SparseDet.split_support_blocks
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 2, §4"
+      lean: SparseDet.split_support
+      module: Solution
+      status: proved
+    - source: "§4 opening"
+      lean: SparseDet.efficient_cost
+      module: Solution
+      status: proved
+    - source: "§4 opening"
+      lean: SparseDet.no_square_two
+      module: Solution
+      status: proved
+    - source: "§4 Lemma 8"
+      lean: SparseDet.rowDegree_minor
+      module: Solution
+      status: proved
+    - source: "§4 Lemma 8"
+      lean: SparseDet.columnDegree_minor
+      module: Solution
+      status: proved
+    - source: "§4 Lemma 8"
+      lean: SparseDet.two_neighbor
+      module: Solution
+      status: proved
+    - source: "§4 Lemma 9"
+      lean: SparseDet.cycle_bound
+      module: Solution
+      status: proved
+    - source: "§4 Lemma 9"
+      lean: SparseDet.cycle_eq
+      module: Solution
+      status: proved
+    - source: "§4 Lemma 9"
+      lean: SparseDet.center_step
+      module: Solution
+      status: proved
+    - source: "§4 Lemma 9"
+      lean: SparseDet.center_degrees
+      module: Solution
+      status: proved
+    - source: "§4 Lemma 9"
+      lean: SparseDet.center_eq
+      module: Solution
+      status: proved
+    - source: "§3.2"
+      lean: SparseDet.exclude_overlap
+      module: Solution
+      status: proved
+    - source: "§3.2"
+      lean: SparseDet.triples_bound
+      module: Solution
+      status: proved
+    - source: "§3.2"
+      lean: SparseDet.no_tiny_eq
+      module: Solution
+      status: proved
+    - source: "§3.3, (7)–(8)"
+      lean: SparseDet.no_cubic_eq
+      module: Solution
+      status: proved
+    - source: "§3.1, (5)–(6), §4"
+      lean: SparseComponent.TotalOnes.determinant_total_ones
+      module: Solution
+      status: proved
+    - source: "§3.1, (5)–(6), §4"
+      lean: SparseComponent.TotalOnes.determinant_total_ones_equality_iff
+      module: Solution
+      status: proved
+    - source: "§3.1, (5)–(6), §4"
+      lean: SparseDet.dense_required_loss
+      module: Solution
+      status: proved
+    - source: "§3.1, (5)–(6), §4"
+      lean: SparseDet.dense_loss_exact
+      module: Solution
+      status: proved
+    - source: "§3.1, (5)–(6), §4"
+      lean: SparseDet.tight_dense_cost
+      module: Solution
+      status: proved
+    - source: "§3.1, (5)–(6), §4"
+      lean: SparseDet.dense_eq_main
+      module: Solution
+      status: proved
+    - source: "§3.1, (5)–(6), §4"
+      lean: SparseDet.dense_eq
+      module: Solution
+      status: proved
+    - source: "§3.1, (5)–(6), §4"
+      lean: SparseDet.dense_joined
+      module: Solution
+      status: proved
+    - source: "§4 Lemma 10"
+      lean: SparseDet.after_pair
+      module: Solution
+      status: proved
+    - source: "§4 Lemma 10"
+      lean: SparseDet.pair_sizes
+      module: Solution
+      status: proved
+    - source: "§4 Lemma 10"
+      lean: SparseDet.two_sizes
+      module: Solution
+      status: proved
+    - source: "§4 Lemma 10"
+      lean: SparseDet.joined_types
+      module: Solution
+      status: proved
+    - source: "§4 Lemma 10"
+      lean: SparseDet.triangle_shape
+      module: Solution
+      status: proved
+    - source: "§4 Lemma 10"
+      lean: SparseDet.theta_shape
+      module: Solution
+      status: proved
+    - source: "§4 Lemma 10"
+      lean: SparseDet.triangle_equiv
+      module: Solution
+      status: proved
+    - source: "§4 Lemma 10"
+      lean: SparseDet.theta_equiv
+      module: Solution
+      status: proved
+    - source: "§1.1, §4, §6"
+      lean: SparseDet.fano_binary
+      module: Solution
+      status: proved
+    - source: "§1.1, §4, §6"
+      lean: SparseDet.fano_gram
+      module: Solution
+      status: proved
+    - source: "§1.1, §4, §6"
+      lean: SparseDet.plane_det
+      module: Solution
+      status: proved
+    - source: "§1.1, §4, §6"
+      lean: SparseDet.fano_det
+      module: Solution
+      status: proved
+    - source: "§1.1, §4, §6"
+      lean: SparseDet.fano_realizes
+      module: Solution
+      status: proved
+    - source: "§1.1, §4, §6"
+      lean: SparseDet.construct_all
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 2, §4"
+      lean: SparseDet.tight_split
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 2, §4"
+      lean: SparseDet.units_at_zero
+      module: Solution
+      status: proved
+    - source: "§4 Lemma 10"
+      lean: SparseDet.seven_shape
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 2, §4"
+      lean: SparseDet.tight_partition
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 2, §4"
+      lean: SparseDet.tight_counts
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 2, §4"
+      lean: SparseDet.product_iff
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 2, §4"
+      lean: SparseDet.abs_det_units
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 2, §4"
+      lean: SparseDet.reindexed_data
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 2, §4"
+      lean: SparseDet.BlockCounts.sound
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 2, §4"
+      lean: SparseDet.tight_iff_partition
+      module: Solution
+      status: proved
+    - source: "§5, proof of Thm 3"
+      lean: SparseDet.exclude_low_square
+      module: Solution
+      status: proved
+    - source: "§5, proof of Thm 3"
+      lean: SparseDet.SquareFreeAtTwo.permute
+      module: Solution
+      status: proved
+    - source: "§1.1, §5"
+      lean: SparseDet.five_rows
+      module: Solution
+      status: proved
+    - source: "§1.1, §5"
+      lean: SparseDet.five_star
+      module: Solution
+      status: proved
+    - source: "§1.1, §5"
+      lean: SparseDet.five_values
+      module: Solution
+      status: proved
+    - source: "§1.1, §5"
+      lean: SparseDet.starFive_data
+      module: Solution
+      status: proved
+    - source: "§1.1, §5"
+      lean: SparseDet.crossFive_data
+      module: Solution
+      status: proved
+    - source: "§1.1, §5"
+      lean: SparseDet.twinFive_data
+      module: Solution
+      status: proved
+    - source: "§1.1, §5"
+      lean: SparseDet.five_distinct
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 4, (3), §6"
+      lean: SparseDet.attain_iff_blocks
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 4, (3), §6"
+      lean: SparseDet.threshold_efficient
+      module: Solution
+      status: proved
+    - source: "§5, §6"
+      lean: SparseDet.seven_realizes
+      module: Solution
+      status: proved
+    - source: "§1.1, §2, Lemma 6"
+      lean: SparseDet.rise_iff
+      module: Solution
+      status: proved
+    - source: "§1 opening examples, §2 difference table, §6 order table"
+      lean: SparseDet.seven_gate
+      module: Solution
+      status: proved
+    - source: "§5, §6"
+      lean: SparseDet.seven_signed
+      module: Solution
+      status: proved
+    - source: "§1 opening examples, §2 difference table, §6 order table"
+      lean: SparseDet.differences_table
+      module: Solution
+      status: proved
+    - source: "§1 opening examples, §2 difference table, §6 order table"
+      lean: SparseDet.orders_table
+      module: Solution
+      status: proved
+    - source: "§5, §6"
+      lean: SparseDet.sign_bound
+      module: Solution
+      status: proved
+    - source: "§5, §6"
+      lean: SparseDet.bordered_bound
+      module: Solution
+      status: proved
+    - source: "§5, §6"
+      lean: SparseDet.small_order
+      module: Solution
+      status: proved
+    - source: "§1.1, §5"
+      lean: SparseDet.five_sort
+      module: Solution
+      status: proved
+    - source: "§1.1, §5"
+      lean: SparseDet.five_cross
+      module: Solution
+      status: proved
+    - source: "§1.1, §5"
+      lean: SparseDet.five_twin
+      module: Solution
+      status: proved
+    - source: "§1.1, §5"
+      lean: SparseDet.FiveShape.value
+      module: Solution
+      status: proved
+    - source: "§1.1, §5"
+      lean: SparseDet.five_shape
+      module: Solution
+      status: proved
+    - source: "§1.1, §5"
+      lean: SparseDet.Bridge.det
+      module: Solution
+      status: proved
+    - source: "§1.1, §5"
+      lean: SparseDet.size_three_block
+      module: Solution
+      status: proved
+    - source: "§1.1, §5"
+      lean: SparseDet.twin_triangles
+      module: Solution
+      status: proved
+    - source: "§1.1, §5"
+      lean: SparseDet.bridge_of_erasure
+      module: Solution
+      status: proved
+    - source: "§1.1, §5"
+      lean: SparseDet.bridge_canonical_data
+      module: Solution
+      status: proved
+    - source: "§1.1, §5"
+      lean: SparseDet.bridge_iff_canonical
+      module: Solution
+      status: proved
+    - source: "§5, Lemma 11"
+      lean: SparseDet.eraseOne_apply
+      module: Solution
+      status: proved
+    - source: "§5, Lemma 11"
+      lean: SparseDet.eraseOne_binary
+      module: Solution
+      status: proved
+    - source: "§5, Lemma 11"
+      lean: SparseDet.eraseOne_cost
+      module: Solution
+      status: proved
+    - source: "§5, Lemma 11"
+      lean: SparseDet.eraseOne_det_sub
+      module: Solution
+      status: proved
+    - source: "§5, Lemma 11"
+      lean: SparseDet.eraseOne_det
+      module: Solution
+      status: proved
+    - source: "§5, Lemma 11"
+      lean: SparseDet.pair_sign
+      module: Solution
+      status: proved
+    - source: "§5, Lemma 11"
+      lean: SparseDet.exceptional_row_zero
+      module: Solution
+      status: proved
+    - source: "§5, Lemma 11"
+      lean: SparseDet.odd_row_erase
+      module: Solution
+      status: proved
+    - source: "§5, proof of Thm 3"
+      lean: SparseDet.regular_four
+      module: Solution
+      status: proved
+    - source: "§5, proof of Thm 3"
+      lean: SparseDet.regular_minimum
+      module: Solution
+      status: proved
+    - source: "§5, proof of Thm 3"
+      lean: SparseDet.regular_seven
+      module: Solution
+      status: proved
+    - source: "§1.1, §5"
+      lean: SparseDet.peeling_exists
+      module: Solution
+      status: proved
+    - source: "§1.1, §5"
+      lean: SparseDet.Peels.data
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 3, §§1.1,5"
+      lean: SparseDet.PlateauEnd.value
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 3, §§1.1,5"
+      lean: SparseDet.plateau_iff
+      module: Solution
+      status: proved
+    - source: "Abstract, §6, Lemma 12"
+      lean: SparseDet.clear_reverse
+      module: Solution
+      status: proved
+    - source: "Abstract, §6, Lemma 12"
+      lean: SparseDet.clear_transpose
+      module: Solution
+      status: proved
+    - source: "Abstract, §6, Lemma 12"
+      lean: SparseDet.clear_lift
+      module: Solution
+      status: proved
+    - source: "Abstract, §6, Lemma 12"
+      lean: SparseDet.clear_border
+      module: Solution
+      status: proved
+    - source: "Abstract, §6, Lemma 12"
+      lean: SparseDet.clear_unit
+      module: Solution
+      status: proved
+    - source: "Abstract, §6, Lemma 12"
+      lean: SparseDet.clears_of_abs_det_dvd
+      module: Solution
+      status: proved
+    - source: "Abstract, §6, Lemma 12"
+      lean: SparseDet.Clears.submatrix
+      module: Solution
+      status: proved
+    - source: "Abstract, §6, Lemma 12"
+      lean: SparseDet.Clears.direct_sum
+      module: Solution
+      status: proved
+    - source: "Abstract, §6, Lemma 12"
+      lean: SparseDet.BlockCounts.clears
+      module: Solution
+      status: proved
+    - source: "§6, (9), proof of Thm 5"
+      lean: SparseDet.gap_step
+      module: Solution
+      status: proved
+    - source: "§6, (9), proof of Thm 5"
+      lean: SparseDet.gap_quantum
+      module: Solution
+      status: proved
+    - source: "§6, (9), proof of Thm 5"
+      lean: SparseDet.gap_branch
+      module: Solution
+      status: proved
+    - source: "§6, (9), proof of Thm 5"
+      lean: SparseDet.gap_forced
+      module: Solution
+      status: proved
+    - source: "§6, (9), proof of Thm 5"
+      lean: SparseDet.gap_low
+      module: Solution
+      status: proved
+    - source: "§6, proof of Thm 5"
+      lean: SparseDet.cubic_divides
+      module: Solution
+      status: proved
+    - source: "§6, proof of Thm 5"
+      lean: SparseDet.gap_dense
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 5, §§1.2,6"
+      lean: SparseDet.gap_at
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 5, §§1.2,6"
+      lean: SparseDet.uniform_gap
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 1, (1)–(2)"
+      lean: SparseDet.envelope
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 2, §4"
+      lean: SparseDet.equality_iff
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 4, (3), §6"
+      lean: SparseDet.first_order
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 3, §§1.1,5"
+      lean: SparseDet.support_iff
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 5, §§1.2,6"
+      lean: SparseDet.near_iff
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 5, §§1.2,6"
+      lean: SparseDet.below_threshold
+      module: Solution
+      status: proved
+    - source: "§1 after (2)"
+      lean: SparseDet.full_two
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 4, §§1.2,6"
+      lean: SparseDet.prescribed_first
+      module: Solution
+      status: proved
+    - source: "Abstract, Thm 5, §§1.2,6"
+      lean: SparseDet.prescribed_below
+      module: Solution
+      status: proved
+    - source: "§1 after (2)"
+      lean: SparseDet.signed_witness
+      module: Solution
+      status: proved
+    - source: "§1 after (2)"
+      lean: SparseDet.twice_order
+      module: Solution
+      status: proved
