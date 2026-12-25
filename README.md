@@ -1,8 +1,8 @@
 # Exact Maximum Determinants of Sparse Zero-One Matrices
 
-Jin Xu · [Preprint v1](https://doi.org/10.5281/zenodo.25629519) · [PDF](https://zenodo.org/records/25629519/preview/main.pdf)
+Jin Xu · [Preprint v2](https://doi.org/10.5281/zenodo.25631704) · [PDF](https://zenodo.org/records/25631704/preview/main.pdf)
 
-This independent proof snapshot contains the Lean sources of the v1 archive, with a comparison interface and no manuscript files. Run `lake exe cache get`, `lake build` and `lake comparator --json` using Lean 4.37.1 on Linux with bubblewrap. Mathlib and its dependencies are pinned in the manifest. The workflow runs the official full mechanical preflight. It does not register the project.
+This independent proof snapshot contains the Lean sources of the v2 archive, with a comparison interface and no manuscript files. Run `lake exe cache get`, `lake build` and `lake comparator --json` using Lean 4.37.1 on Linux with bubblewrap. Mathlib and its dependencies are pinned in the manifest. The workflow runs the official full mechanical preflight. It does not register the project.
 
 [Challenge.lean](Challenge.lean) imports only Mathlib and gives the definitions and statements to audit. Its intentional proof placeholders stand for the results to be checked. [Solution.lean](Solution.lean) imports the actual development, which does not use Challenge. The top-level proof module is [SparseDet.lean](SparseDet.lean). A reader should check the statement index against the paper. No search table is required to prove the theorems.
 

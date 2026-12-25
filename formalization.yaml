@@ -17,11 +17,11 @@ classification:
 sources:
   - title: Exact Maximum Determinants of Sparse Zero-One Matrices
     type: article
-    id: 10.5281/zenodo.25629519
-    location: https://doi.org/10.5281/zenodo.25629519
+    id: 10.5281/zenodo.25631704
+    location: https://doi.org/10.5281/zenodo.25631704
     relationship: formalizes
     authors: [Jin Xu]
-    note: The preprint and reproducibility archive, version 1.
+    note: The preprint and reproducibility archive, version 2.
 status:
   scope: >-
     All 29 mathematical claim groups of the preprint, including 189 local
